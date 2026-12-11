@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интеллектуальная система управления микроклиматом</title>
+  <meta name="description" content="Интерактивная имитационная модель системы управления микроклиматом офисного помещения: температура, CO2, влажность, энергопотребление.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Интеллектуальная система управления микроклиматом</h1>
+    <p>Имитационная модель офисного помещения: сравните обычный термостат с системой, которая учитывает присутствие людей, CO₂ и влажность. Меняйте условия — графики и таблица пересчитаются сразу.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="h-cond">
+      <h2 id="h-cond">Условия</h2>
+      <div class="controls">
+        <label>
+          <span>Наружная температура (среднесуточная)</span>
+          <input type="range" id="tout" min="-20" max="10" step="1" value="-5">
+          <output id="tout-v"></output>
+        </label>
+        <label>
+          <span>Рабочая температура в помещении</span>
+          <input type="range" id="tsp" min="18" max="24" step="0.5" value="21">
+          <output id="tsp-v"></output>
+        </label>
+        <label>
+          <span>Сотрудников в пик</span>
+          <input type="range" id="peak" min="2" max="10" step="1" value="6">
+          <output id="peak-v"></output>
+        </label>
+      </div>
+      <div class="legend" role="group" aria-label="Какие системы показывать">
+        <label class="chip a"><input type="checkbox" id="show-a" checked><i></i>А — обычная: термостат, приток 30 л/с по таймеру</label>
+        <label class="chip b"><input type="checkbox" id="show-b" checked><i></i>Б — обычная с усиленным притоком 70 л/с</label>
+        <label class="chip c"><input type="checkbox" id="show-c" checked><i></i>В — интеллектуальная</label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-scheme">
+      <h2 id="h-scheme">Как работает система В в выбранный момент</h2>
+      <label class="timebar">
+        <span>Время суток</span>
+        <input type="range" id="time" min="0" max="1435" step="5" value="600">
+        <output id="time-v"></output>
+      </label>
+      <p class="hint">Время можно выбрать ползунком или щелчком по любому графику.</p>
+      <div class="scheme">
+        <div class="block"><h3>Объект управления</h3><p id="s-obj"></p></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="block"><h3>Датчики</h3><p id="s-sen"></p></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="block"><h3>Контроллер</h3><p id="s-ctl"></p></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="block"><h3>Исполнительные устройства</h3><p id="s-act"></p></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="block"><h3>Имитационная модель</h3><p id="s-mod"></p></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-charts">
+      <h2 id="h-charts">Графики за сутки</h2>
+      <h3 class="ch">Температура в помещении, °C <small>зелёная зона — 20–22 °C</small></h3>
+      <canvas id="c-temp" aria-label="График температуры"></canvas>
+      <h3 class="ch">Концентрация CO₂, ppm <small>красная линия — 1000 ppm</small></h3>
+      <canvas id="c-co2" aria-label="График CO2"></canvas>
+      <h3 class="ch">Относительная влажность, % <small>зелёная зона — 30–60 %</small></h3>
+      <canvas id="c-rh" aria-label="График влажности"></canvas>
+      <h3 class="ch">Подача свежего воздуха, л/с</h3>
+      <canvas id="c-q" aria-label="График подачи воздуха"></canvas>
+    </section>
+
+    <section class="panel" aria-labelledby="h-table">
+      <h2 id="h-table">Сравнение за сутки (рабочее время)</h2>
+      <div class="tablewrap">
+        <table id="metrics">
+          <thead>
+            <tr><th>Показатель</th><th class="a">А</th><th class="b">Б</th><th class="c">В</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="saving" class="saving"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Модель упрощённая: одна зона, только отопление, параметры типичные для небольшого офиса (50 м², 3 м), без калибровки по измерениям. Расчёт идёт в браузере: три суток с шагом 30 с, анализируются последние сутки.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

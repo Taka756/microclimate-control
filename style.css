@@ -1,0 +1,107 @@
+:root {
+  --bg: #eef2f1;
+  --panel: #ffffff;
+  --ink: #1c2b2f;
+  --muted: #5d6f73;
+  --line: #d3dcdb;
+  --a: #7d858a;
+  --b: #d9822b;
+  --c: #0b6e8a;
+  --ok: #dcefe2;
+  --focus: #0b6e8a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.top, main, footer {
+  width: min(960px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.top { padding: 32px 0 8px; }
+.top h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.15; }
+.top p { margin: 0; max-width: 70ch; color: var(--muted); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.panel h2 { margin: 0 0 14px; font-size: 1.2rem; }
+
+/* controls */
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 24px; }
+.controls label, .timebar { display: grid; gap: 4px; font-size: .95rem; }
+.controls label span, .timebar span { color: var(--muted); }
+input[type="range"] { width: 100%; accent-color: var(--c); }
+output { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: .9rem; cursor: pointer;
+}
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip i { width: 22px; height: 4px; border-radius: 2px; background: currentColor; }
+.chip.a { color: var(--a); } .chip.b { color: var(--b); } .chip.c { color: var(--c); }
+.chip { color: var(--ink); }
+.chip.a i { background: var(--a); } .chip.b i { background: var(--b); } .chip.c i { background: var(--c); }
+.chip:has(input:not(:checked)) { opacity: .45; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* scheme */
+.timebar { grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.hint { margin: 6px 0 16px; font-size: .85rem; color: var(--muted); }
+.scheme { display: grid; grid-template-columns: 1fr; gap: 0; }
+.block {
+  border: 1.5px solid var(--c);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #f6fafb;
+}
+.block h3 { margin: 0 0 4px; font-size: 1rem; }
+.block p { margin: 0; font-size: .9rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.arrow { height: 22px; position: relative; }
+.arrow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 6px; border-left: 2px solid var(--c); }
+.arrow::after {
+  content: ""; position: absolute; left: calc(50% - 5px); bottom: 0;
+  border: 5px solid transparent; border-top: 7px solid var(--c); border-bottom: 0;
+}
+@media (min-width: 860px) {
+  .scheme { grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: stretch; }
+  .arrow { height: auto; }
+  .arrow::before { left: 0; right: 6px; top: 50%; bottom: auto; border-left: 0; border-top: 2px solid var(--c); }
+  .arrow::after { left: auto; right: 0; top: calc(50% - 5px); bottom: auto; border: 5px solid transparent; border-left: 7px solid var(--c); border-right: 0; }
+}
+
+/* charts */
+.ch { margin: 18px 0 4px; font-size: .98rem; }
+.ch:first-of-type { margin-top: 0; }
+.ch small { font-weight: 400; color: var(--muted); margin-left: 8px; }
+canvas { display: block; width: 100%; height: 210px; cursor: crosshair; touch-action: pan-y; }
+
+/* table */
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-bottom: 2px solid var(--ink); }
+th.a { color: var(--a); } th.b { color: var(--b); } th.c { color: var(--c); }
+td.good { background: var(--ok); font-weight: 600; }
+.saving { margin: 14px 0 0; font-weight: 600; }
+
+footer { padding: 8px 0 40px; color: var(--muted); font-size: .85rem; }
+footer p { max-width: 75ch; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
